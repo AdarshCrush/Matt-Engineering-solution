@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
+import Sidebar from './components/sidebar/page'
+ const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
@@ -24,10 +24,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body  className={`${geistSans.variable} ${geistMono.variable} antialiased`}  >
+        <div className="flex ">
+          <Sidebar/>
+                  {children}
+
+        </div>
+          <script src="https://kit.fontawesome.com/cebf8a260e.js" crossOrigin="anonymous"></script>
       </body>
     </html>
   );
